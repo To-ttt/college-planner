@@ -31,7 +31,7 @@ svg.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:
 
 /* ============ 布局 ============ */
 .shell{min-height:100vh}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 16px 18px;z-index:20;overflow-y:auto}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 16px 18px;z-index:20}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
 .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8fd3fa,#c5e9fd);color:#075985;display:grid;place-items:center;flex:none;box-shadow:0 8px 16px -10px rgba(56,151,210,.55)}
 .brand-mark .ic{width:20px;height:20px;stroke-width:2}
@@ -128,6 +128,9 @@ svg.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:
 .stat-value{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:.2px;overflow-wrap:anywhere}
 .stat-value.small{font-size:16px;line-height:1.4}
 .stat-sub{font-size:11.5px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.stat-node-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;min-width:0}
+.stat-node-name{font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.55;overflow-wrap:anywhere}
+.stat-node-tag{font-size:11.5px;font-weight:700;color:#b45309;background:#fef4e4;border:1px solid #fbe3c4;border-radius:999px;padding:1px 8px;line-height:1.6;white-space:nowrap;flex:none}
 .mini-progress{height:6px;border-radius:99px;background:#eef0f7;overflow:hidden;margin-top:2px}
 .mini-progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,#34d399)}
 .overview-cols{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
@@ -513,9 +516,6 @@ input[type="date"].input{min-height:42px}
 .auth-choice-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .auth-main-btn{width:100%;height:auto;min-height:46px;padding:10px 14px;white-space:normal;line-height:1.5;text-align:center}
 .auth-choice .auth-switch{margin-top:10px}
-.cloud-box{margin-top:auto;margin-bottom:10px;background:linear-gradient(135deg,#f0f9ff,#e3f3fd);border:1px solid #cfe8fb;border-radius:14px;padding:12px;flex:none}
-.cloud-box + .sidebar-foot{margin-top:0}
-.cloud-box-head{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
 .cloud-dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex:none;display:inline-block;box-shadow:0 0 0 3px rgba(148,163,184,.15)}
 .cloud-dot.synced{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.16)}
 .cloud-dot.saving{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18);animation:cloudPulse 1.1s ease-in-out infinite}
@@ -523,10 +523,6 @@ input[type="date"].input{min-height:42px}
 .cloud-dot.conflict{background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.18)}
 .cloud-dot.loading{background:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
 @keyframes cloudPulse{0%,100%{opacity:1}50%{opacity:.45}}
-.cloud-box-email{font-size:11px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cloud-box-actions{display:flex;gap:6px;margin-top:9px}
-.cloud-box-actions .btn{flex:1;min-width:0;padding:0 8px}
-.cloud-box-actions .btn .ic{width:13px;height:13px}
 .cloud-chip{cursor:pointer;font-family:inherit;padding:4px 10px}
 .cloud-chip .cloud-dot{width:7px;height:7px}
 .cloud-chip:hover{color:var(--ink-2)}
@@ -655,8 +651,6 @@ input[type="date"].input{min-height:42px}
   .auth-card{padding:26px 20px 22px;border-radius:20px}
   .auth-title{font-size:20px}
   .cloud-decision-foot .btn{flex:1 1 100%}
-  .cloud-box{padding:10px}
-  .cloud-box-actions .btn{height:34px;font-size:12px}
 }
 @media (max-width:400px){
   .stats-grid{grid-template-columns:1fr 1fr}
@@ -1745,9 +1739,7 @@ input[type="date"].input{min-height:42px}
     return '<aside class="sidebar">'
       + '<div class="brand"><div class="brand-mark">' + icon('sprout') + '</div><div class="brand-name">大学规划本</div></div>'
       + '<nav class="nav" aria-label="主导航">' + TABS.map(t => '<button type="button" class="nav-item ' + (ui.tab === t.key ? 'active' : '') + '" data-action="goto" data-tab="' + t.key + '">' + icon(t.icon) + '<span>' + t.label + '</span></button>').join('') + '</nav>'
-      + (CLOUD_CONFIG
-        ? (cloudUser ? renderCloudSidebarBox() : '') + '<div class="sidebar-foot">' + icon('cloud') + '<div><b>云端同步已开启</b>修改会自动同步到账号；仍建议定期在「数据」里导出备份。</div></div>'
-        : '<div class="sidebar-foot">' + icon('lock') + '<div><b>仅保存在本机</b>换设备或清理浏览器前，记得在「数据」里导出备份。</div></div>')
+      + (CLOUD_CONFIG ? '' : '<div class="sidebar-foot">' + icon('lock') + '<div><b>仅保存在本机</b>换设备或清理浏览器前，记得在「数据」里导出备份。</div></div>')
       + '</aside>';
   }
   function renderTopbar() {
@@ -1755,14 +1747,6 @@ input[type="date"].input{min-height:42px}
       ? '<button type="button" class="local-chip cloud-chip" data-action="goto" data-tab="settings" data-cloud-chip title="查看云同步状态"><span class="cloud-dot ' + cloudStatus + '" data-cloud-status-dot></span><span data-cloud-status-text>' + esc(cloudStatusLabel()) + '</span></button>'
       : '<span class="local-chip">' + icon('lock') + ' 本机保存</span>';
     return '<header class="topbar"><div class="brand"><div class="brand-mark">' + icon('sprout') + '</div><div class="brand-name">大学规划本</div></div>' + chip + '</header>';
-  }
-  function renderCloudSidebarBox() {
-    if (!cloudUser) return '';
-    return '<div class="cloud-box">'
-      + '<div class="cloud-box-head"><span class="cloud-dot ' + cloudStatus + '" data-cloud-status-dot></span><span class="cloud-box-status" data-cloud-status-text>' + esc(cloudStatusLabel()) + '</span></div>'
-      + '<div class="cloud-box-email" title="' + esc(cloudUser.email || '') + '">' + esc(cloudUser.email || '已登录') + '</div>'
-      + '<div class="cloud-box-actions"><button type="button" class="btn btn-soft btn-sm" data-action="cloud-sync-now">' + icon('cloud') + '立即同步</button><button type="button" class="btn btn-ghost btn-sm" data-action="cloud-logout">退出</button></div>'
-      + '</div>';
   }
   function renderBottomNav() {
     return '<nav class="bottom-nav" aria-label="底部导航">' + TABS.map(t => '<button type="button" class="bn-item ' + (ui.tab === t.key ? 'active' : '') + '" data-action="goto" data-tab="' + t.key + '"><span class="bn-ic">' + icon(t.icon) + '</span><span>' + t.label + '</span></button>').join('') + '</nav>';
@@ -1830,12 +1814,15 @@ input[type="date"].input{min-height:42px}
     else if (nextSt) { stageValue = '尚未开始'; stageSub = '下一阶段：' + nextSt.name + '（' + Math.max(0, daysUntil(nextSt.start)) + ' 天后开始）'; }
     else { stageValue = '未设置'; stageSub = '在「规划」中新建一个阶段'; }
 
-    let nodeValue, nodeSub;
+    let nodeValue, nodeSubHtml;
     if (nodeBest) {
       const nd = daysUntil(nodeBest.node.date);
       nodeValue = nd === 0 ? '就是今天' : '还有 ' + nd + ' 天';
-      nodeSub = nodeBest.comp.name + ' · ' + nodeBest.node.title;
-    } else { nodeValue = '暂无'; nodeSub = '在「规划 › 竞赛追踪」添加比赛节点'; }
+      nodeSubHtml = '<div class="stat-node-line"><span class="stat-node-name">' + esc(nodeBest.comp.name) + '</span><span class="stat-node-tag">' + esc(nodeBest.node.title) + '</span></div>';
+    } else {
+      nodeValue = '暂无';
+      nodeSubHtml = '<div class="stat-sub">在「规划 › 竞赛追踪」添加比赛节点</div>';
+    }
 
     const dutyValue = summary.total ? summary.done + ' / ' + summary.total : '待设置';
     const dutySub = summary.total ? (summary.done === summary.total ? '本期职责全部完成，很棒' : '还有 ' + pendingDuty + ' 项待完成') : '在「学生工作」中添加职务与职责';
@@ -1850,7 +1837,7 @@ input[type="date"].input{min-height:42px}
       + '<div class="stat-value">' + dutyValue + '</div>' + (summary.total ? '<div class="mini-progress"><i style="width:' + dutyPct + '%"></i></div>' : '')
       + '<div class="stat-sub">' + esc(dutySub) + '</div></div>'
       + '<div class="card stat-card"><div class="stat-top"><span class="stat-ico soft-amber">' + icon('trophy') + '</span>最近竞赛节点</div>'
-      + '<div class="stat-value">' + esc(nodeValue) + '</div><div class="stat-sub">' + esc(nodeSub) + '</div></div>'
+      + '<div class="stat-value">' + esc(nodeValue) + '</div>' + nodeSubHtml + '</div>'
       + '<div class="card stat-card"><div class="stat-top"><span class="stat-ico soft-pink">' + icon('album') + '</span>成长档案</div>'
       + '<div class="stat-value">' + expCount + ' 件</div><div class="stat-sub">' + (photoCount ? '附带 ' + photoCount + ' 张照片' : '记录活动、荣誉与故事') + '</div></div>'
       + '</div>';
